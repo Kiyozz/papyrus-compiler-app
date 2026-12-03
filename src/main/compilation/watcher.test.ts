@@ -92,6 +92,39 @@ describe('ScriptWatcher', () => {
     }
   })
 
+  it('ignores a save that leaves the content as it was', async () => {
+    const script = await temp.file('Foo.psc', 'v1')
+
+    await watcher.set([script])
+    await save(script, 'v1')
+    await sleep(QUIET)
+
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('ignores a save that writes back the content last compiled', async () => {
+    const script = await temp.file('Foo.psc', 'v1')
+
+    await watcher.set([script])
+    await save(script, 'v2')
+    await vi.waitFor(() => expect(onChange).toHaveBeenCalledOnce())
+    await save(script, 'v2')
+    await sleep(QUIET)
+
+    expect(onChange).toHaveBeenCalledOnce()
+  })
+
+  it('reports a change after a save without one', async () => {
+    const script = await temp.file('Foo.psc', 'v1')
+
+    await watcher.set([script])
+    await save(script, 'v1')
+    await sleep(QUIET)
+    await save(script, 'v2')
+
+    await vi.waitFor(() => expect(onChange).toHaveBeenCalledWith(script))
+  })
+
   it('ignores the other files of the folder', async () => {
     const script = await temp.file('Foo.psc', 'v1')
     const other = await temp.file('Bar.psc', 'v1')

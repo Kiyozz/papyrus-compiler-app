@@ -3,7 +3,8 @@
  */
 
 import { watch, type FSWatcher } from 'node:fs'
-import { stat } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { is } from 'electron-util'
 import { Logger } from '../logger'
@@ -13,6 +14,17 @@ const logger = new Logger('ScriptWatcher')
 async function mtimeOf(path: string): Promise<number | undefined> {
   try {
     return (await stat(path)).mtimeMs
+  } catch {
+    return undefined
+  }
+}
+
+/** undefined when the script cannot be read, gone between two steps of a save */
+async function hashOf(path: string): Promise<string | undefined> {
+  try {
+    return createHash('sha1')
+      .update(await readFile(path))
+      .digest('hex')
   } catch {
     return undefined
   }
@@ -28,8 +40,10 @@ function toKey(path: string): string {
 interface WatchedScript {
   /** the path as the renderer gave it, handed back on change */
   path: string
-  /** modification time of the last save reported, to drop repeated events */
+  /** modification time of the last save seen, to drop repeated events */
   mtime?: number
+  /** content of the last save seen: a save that writes it again is no change */
+  hash?: string
   timer?: NodeJS.Timeout
 }
 
@@ -45,7 +59,9 @@ export interface ScriptWatcherOptions {
  * editors save by writing a temporary file and renaming it over the script,
  * which replaces the file a per-file watcher was bound to. A single save also
  * fires several events, one per write, so a script counts as saved once it
- * has been quiet for `delay`, and only when its modification time moved.
+ * has been quiet for `delay`, and only when its modification time moved
+ * and its content changed: saving a file untouched (Ctrl+S out of habit,
+ * an editor saving on focus loss) compiles nothing.
  */
 export class ScriptWatcher {
   readonly #onChange: (path: string) => void
@@ -82,7 +98,8 @@ export class ScriptWatcher {
         .filter(([key]) => !this.#scripts.has(key))
         .map(async ([key, path]) => {
           // the save to report is the next one, not the one already on disk
-          const script: WatchedScript = { path, mtime: await mtimeOf(path) }
+          const [mtime, hash] = await Promise.all([mtimeOf(path), hashOf(path)])
+          const script: WatchedScript = { path, mtime, hash }
 
           this.#scripts.set(key, script)
         }),
@@ -178,12 +195,23 @@ export class ScriptWatcher {
       return
     }
 
-    // the script can have been unwatched while its stat was pending
-    if (this.#scripts.get(key) !== script) {
+    // only read when the cheap stat says something was written
+    const hash = await hashOf(script.path)
+
+    // the script can have been unwatched while it was being read
+    if (hash === undefined || this.#scripts.get(key) !== script) {
       return
     }
 
     script.mtime = mtime
+
+    if (hash === script.hash) {
+      logger.debug('script saved without changes', script.path)
+
+      return
+    }
+
+    script.hash = hash
     logger.info('script saved', script.path)
     this.#onChange(script.path)
   }
