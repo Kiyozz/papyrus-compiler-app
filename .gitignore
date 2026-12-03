@@ -6,3 +6,4 @@
 /var/**/*.pex
 
 /.claude/settings.local.json
+/var/screenshots
