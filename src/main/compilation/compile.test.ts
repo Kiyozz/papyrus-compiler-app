@@ -4,7 +4,7 @@
 
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { GameType, toCompilerDir, toFlag } from '#common/game.ts'
+import { GameType, toCompilerDir, toExecutable, toFlag } from '#common/game.ts'
 import { executeCommand } from '../command/execute'
 import { CompilationException } from '../exceptions/compilation.exception'
 import { ConfigurationException } from '../exceptions/configuration.exception'
@@ -30,14 +30,7 @@ interface Setup {
 
 async function setup({ game, output = '', dataDirs = [] }: Setup) {
   const gamePath = temp.root
-  const exe = {
-    [GameType.le]: 'TESV.exe',
-    [GameType.se]: 'SkyrimSE.exe',
-    [GameType.vr]: 'SkyrimVR.exe',
-    [GameType.fo4]: 'Fallout4.exe',
-    [GameType.sf]: 'Starfield.exe',
-  }[game]
-  await temp.file(exe)
+  await temp.file(toExecutable(game))
   const compilerPath = await temp.file(
     `${toCompilerDir(game)}/PapyrusCompiler.exe`,
   )
@@ -200,7 +193,7 @@ describe('PapyrusCompilerService.compile', () => {
   it('refuses to run without the compiler', async () => {
     const { service, compilerPath } = await setup({ game: GameType.se })
     await temp.cleanup()
-    await temp.file('SkyrimSE.exe')
+    await temp.file(toExecutable(GameType.se))
     const script = await temp.file('Quest.psc')
 
     await expect(service.compile(script)).rejects.toThrow(
