@@ -14,6 +14,7 @@ import type { MainAPI, RendererAPI } from '../common/types/api'
 const changelogListeners = new Set<(info: unknown) => void>()
 const configResetListeners = new Set<() => void>()
 const windowStateListeners = new Set<(state: WindowState) => void>()
+const scriptSavedListeners = new Set<(script: string) => void>()
 const recentFilesSelectAllListeners = new Set<() => void>()
 const recentFilesSelectNoneListeners = new Set<() => void>()
 const recentFilesInvertSelectionListeners = new Set<() => void>()
@@ -28,6 +29,11 @@ const rendererApi: RendererAPI = {
   config: {
     onReset: async () => {
       configResetListeners.forEach((fn) => fn())
+    },
+  },
+  compilation: {
+    onScriptSaved: async (script) => {
+      scriptSavedListeners.forEach((fn) => fn(script))
     },
   },
   recentFiles: {
@@ -114,6 +120,15 @@ export const bridge: Bridge = {
   compilation: {
     start: (script, onFinish, options) =>
       untimedMainApi.compilation.start(script, onFinish, options),
+    watch: (scripts) => mainApi.compilation.watch(scripts),
+    onScriptSaved: (cb) => {
+      scriptSavedListeners.add(cb)
+      return {
+        dispose() {
+          scriptSavedListeners.delete(cb)
+        },
+      }
+    },
   },
   dialog: {
     select: (type, defaultPath) =>

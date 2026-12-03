@@ -35,7 +35,7 @@ msgid "{0} range ses scripts sources dans Data\\Source\\Scripts, et le Creation 
 msgstr "{0} keeps its source scripts in Data\\Source\\Scripts, and the Creation Kit reads that folder only. Data\\Scripts\\Source is the Skyrim LE one: whatever stays in there is invisible to it."
 
 #. placeholder {0}: pscScripts.length
-#: src/renderer/pages/compilation/compilation-page.tsx:115
+#: src/renderer/pages/compilation/compilation-page.tsx:120
 msgid "{0} scripts loaded."
 msgstr "{0} scripts loaded."
 
@@ -110,7 +110,7 @@ msgstr "Warning"
 msgid "Ce Creation Kit n'a pas de page dans le magasin : dans Steam, ouvrez Bibliothèque puis Outils pour l'installer."
 msgstr "This Creation Kit has no store page: in Steam, open Library then Tools to install it."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:279
+#: src/renderer/pages/compilation/compilation-page.tsx:284
 msgid "Cette fonctionnalité n'est pas disponible si PCA est lancé en mode administrateur."
 msgstr "This feature is not available when running PCA in administrator."
 
@@ -143,7 +143,7 @@ msgstr "Choose the folder that contains {0}."
 msgid "Clair"
 msgstr "Light"
 
-#: src/renderer/pages/compilation/compilation-page.tsx:268
+#: src/renderer/pages/compilation/compilation-page.tsx:273
 msgid "Commencez par glisser-déposer des fichiers psc pour les charger"
 msgstr "Start by dropping psc files to load them"
 
@@ -160,16 +160,20 @@ msgid "Compilateur utilisé"
 msgstr "Compiler in use"
 
 #: src/renderer/components/app-sidebar.tsx:34
-#: src/renderer/pages/compilation/compilation-page.tsx:242
+#: src/renderer/pages/compilation/compilation-page.tsx:247
 #: src/renderer/pages/settings/settings-compilation.tsx:25
 msgid "Compilation"
 msgstr "Compilation"
+
+#: src/renderer/pages/compilation/compilation-page.tsx:335
+msgid "Compile à nouveau un script de la liste dès qu'il est enregistré."
+msgstr "Compiles a script of the list again as soon as it is saved."
 
 #: src/renderer/components/dialog/dialog-setup.tsx:117
 msgid "Configuration de PCA"
 msgstr "PCA setup"
 
-#: src/renderer/pages/compilation/compilation-page.tsx:206
+#: src/renderer/pages/compilation/compilation-page.tsx:211
 msgid "Configuration invalide"
 msgstr "Invalid configuration"
 
@@ -197,7 +201,7 @@ msgstr "Move everything in Data\\Scripts\\Source to Data\\Source\\Scripts."
 msgid "Depuis la version 5.9.0, l'intégration MO2 a été supprimée. Configurez PCA pour être lancé via MO2 à la place."
 msgstr "Since version 5.9.0, the MO2 integration has been removed. Configure PCA to be launched via MO2 instead."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:195
+#: src/renderer/pages/compilation/compilation-page.tsx:200
 msgid "Des archives de scripts sources restent à extraire."
 msgstr "Some source script archives still have to be extracted."
 
@@ -205,7 +209,7 @@ msgstr "Some source script archives still have to be extracted."
 msgid "Des scripts sources sont dans Scripts\\Source"
 msgstr "Source scripts are sitting in Scripts\\Source"
 
-#: src/renderer/pages/compilation/compilation-page.tsx:198
+#: src/renderer/pages/compilation/compilation-page.tsx:203
 msgid "Des scripts sources sont dans Scripts\\Source au lieu de Source\\Scripts."
 msgstr "Source scripts are sitting in Scripts\\Source instead of Source\\Scripts."
 
@@ -328,7 +332,7 @@ msgstr "Extraction failed"
 msgid "La compilation fonctionne, mais tout script utilisant une fonction de {0} échouera. Copiez le dossier Data\\Scripts\\Source de l'archive {1} dans le dossier du jeu."
 msgstr "Compilation works, but any script using a {0} function will fail. Copy the Data\\Scripts\\Source folder of the {1} archive into the game folder."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:207
+#: src/renderer/pages/compilation/compilation-page.tsx:212
 msgid "La compilation peut échouer"
 msgstr "The compilation may fail"
 
@@ -344,7 +348,7 @@ msgstr "PCA's documentation is online: install, game setup, Mod Organizer 2 and 
 msgid "Laissez vide pour utiliser le dossier par défaut du jeu (Data/Scripts)."
 msgstr "Leave empty to use the default game folder (Data/Scripts)."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:299
+#: src/renderer/pages/compilation/compilation-page.tsx:304
 msgid "Lancer"
 msgstr "Start"
 
@@ -374,7 +378,7 @@ msgstr "The Creation Kit installs PapyrusCompiler.exe in the \"{0}\" folder of t
 msgid "Le Creation Kit livre les scripts sources du jeu dans des archives. Tant qu'elles ne sont pas extraites, la compilation échoue."
 msgstr "The Creation Kit ships the game source scripts inside archives. Compilation fails until they are extracted."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:194
+#: src/renderer/pages/compilation/compilation-page.tsx:199
 msgid "Le Creation Kit n'est pas installé."
 msgstr "The Creation Kit is not installed."
 
@@ -394,7 +398,7 @@ msgstr "The game cannot be found"
 msgid "Les scripts chargés depuis ce groupe y seront compilés. Laissez vide pour utiliser le dossier de sortie des paramètres."
 msgstr "Scripts loaded from this group are compiled there. Leave empty to use the output folder of the settings."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:201
+#: src/renderer/pages/compilation/compilation-page.tsx:206
 msgid "Les scripts sources du script extender sont introuvables."
 msgstr "The script extender source scripts cannot be found."
 
@@ -405,6 +409,10 @@ msgstr "Logs"
 #: src/renderer/components/dialog/dialog-compilation-logs.tsx:87
 msgid "Logs de compilation"
 msgstr "Compilation logs"
+
+#: src/renderer/pages/compilation/compilation-page.tsx:330
+msgid "Mode watch"
+msgstr "Watch mode"
 
 #: src/renderer/components/dialog/dialog-group.tsx:255
 #: src/renderer/pages/groups/groups-list-item-menu.tsx:47
@@ -512,7 +520,7 @@ msgstr "PCA does import it, and before Data\\Source\\Scripts: an old copy of the
 #~ msgstr "PCA does import it, and before Data\\Source\\Scripts: an old copy of the game scripts left in there hides the Special Edition one, and the compilation fails for no apparent reason."
 
 #: src/renderer/components/dialog/dialog-recent-files.tsx:281
-#: src/renderer/pages/compilation/compilation-page.tsx:220
+#: src/renderer/pages/compilation/compilation-page.tsx:225
 #: src/renderer/pages/groups/groups-page.tsx:118
 msgid "Plus de détails"
 msgstr "More details"
@@ -659,15 +667,15 @@ msgstr "Use the {0} one"
 msgid "Vérifier à nouveau"
 msgstr "Check again"
 
-#: src/renderer/pages/compilation/compilation-page.tsx:197
+#: src/renderer/pages/compilation/compilation-page.tsx:202
 msgid "Vérifiez l'installation de Creation Kit."
 msgstr "Check your Creation Kit installation."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:196
+#: src/renderer/pages/compilation/compilation-page.tsx:201
 msgid "Vérifiez le chemin du compilateur."
 msgstr "Check your compiler path."
 
-#: src/renderer/pages/compilation/compilation-page.tsx:193
+#: src/renderer/pages/compilation/compilation-page.tsx:198
 msgid "Vérifiez le chemin du jeu."
 msgstr "Check your game path."
 
@@ -698,7 +706,7 @@ msgstr "Version"
 msgid "Vider"
 msgstr "Clear"
 
-#: src/renderer/pages/compilation/compilation-page.tsx:311
+#: src/renderer/pages/compilation/compilation-page.tsx:316
 msgid "Vider la liste"
 msgstr "Clear list"
 

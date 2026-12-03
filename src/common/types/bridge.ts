@@ -70,6 +70,9 @@ export interface Bridge {
       onFinish: (result: CompilationResult) => void,
       options?: CompileOptions,
     ) => Promise<void>
+    /** watch mode: reports each save of `scripts`, an empty list stops it */
+    watch: (scripts: string[]) => Promise<void>
+    onScriptSaved: (cb: (script: string) => void) => Disposable
   }
 
   dialog: {

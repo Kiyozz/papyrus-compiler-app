@@ -24,7 +24,10 @@ import { scriptEquals } from '@renderer/utils/scripts/equals.ts'
 import { pscFilesToScript } from '@renderer/utils/scripts/psc-files-to-script.ts'
 import { scriptsToRenderer } from '@renderer/utils/scripts/scripts-to-renderer.ts'
 import { uniqScripts } from '@renderer/utils/scripts/uniq-scripts.ts'
+import { Label } from '@renderer/components/ui/label.tsx'
+import { Switch } from '@renderer/components/ui/switch.tsx'
 import {
+  EyeIcon,
   HistoryIcon,
   InfoIcon,
   PlayIcon,
@@ -81,6 +84,8 @@ export function CompilationPage() {
     concurrentScripts,
     isRunning,
     clearCompilationLogs,
+    isWatching,
+    setWatching,
   } = useCompilation()
   const { setRecentFiles } = useRecentFiles()
   const { send } = useTelemetry()
@@ -311,6 +316,35 @@ export function CompilationPage() {
                 <Trans>Vider la liste</Trans>
               </span>
             </Button>
+
+            <div className="ml-auto flex items-center gap-2">
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Label htmlFor="watch-mode">
+                      <EyeIcon
+                        className={
+                          isWatching ? 'size-4 text-primary' : 'size-4'
+                        }
+                      />
+                      <Trans>Mode watch</Trans>
+                    </Label>
+                  }
+                />
+                <TooltipContent>
+                  <Trans>
+                    Compile à nouveau un script de la liste dès qu'il est
+                    enregistré.
+                  </Trans>
+                </TooltipContent>
+              </Tooltip>
+              <Switch
+                id="watch-mode"
+                checked={isWatching}
+                disabled={hasBlockingError}
+                onCheckedChange={setWatching}
+              />
+            </div>
           </div>
           <ScrollArea className="page pb-4 grow h-px px-6" ref={scrollRef}>
             <div
