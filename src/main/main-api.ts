@@ -31,6 +31,7 @@ import { ContextMenu } from '#main/context-menu.ts'
 import { SettingsStore } from '#main/store/settings/store.ts'
 import { RpcChannel } from '#main/rpc-channel.ts'
 import { ScriptWatcher } from '#main/compilation/watcher.ts'
+import { Editor } from '#main/editor/editor.ts'
 
 @inject()
 export class MainApi {
@@ -62,6 +63,7 @@ export class MainApi {
     recentFilesClearHandler: RecentFilesClearHandler,
     recentFilesRemoveHandler: RecentFilesRemoveHandler,
     rpc: RpcChannel,
+    editor: Editor,
   ) {
     this.#win = win
     this.#mainMenu = mainMenu
@@ -150,6 +152,7 @@ export class MainApi {
       },
       shell: {
         openExternal: (href) => shell.openExternal(href),
+        openInEditor: (location, base) => editor.open(location, base),
         showInFolder: async (target) => {
           this.#logger.debug('showing in the folder', target)
 

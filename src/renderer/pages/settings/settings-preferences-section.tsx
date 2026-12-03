@@ -3,9 +3,11 @@
  */
 
 import { Trans } from '@lingui/react/macro'
+import { useFormContext } from 'react-hook-form'
 import { SettingsSection, SettingsSectionContent } from './settings-section'
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -20,6 +22,8 @@ import {
 } from '@renderer/components/ui/select.tsx'
 import { Switch } from '@renderer/components/ui/switch.tsx'
 import { Separator } from '@renderer/components/ui/separator.tsx'
+import { Input } from '@renderer/components/ui/input.tsx'
+import { EDITOR_PLACEHOLDERS, EditorType } from '#common/editor.ts'
 import { LogLevel } from '../../../common/log-level'
 import { Theme } from '../../../common/theme'
 
@@ -41,7 +45,18 @@ const logLevelItems = [
   { value: LogLevel.debug, label: <Trans>Debug</Trans> },
 ]
 
+const editorItems = [
+  { value: EditorType.system, label: <Trans>Application par défaut</Trans> },
+  { value: EditorType.vscode, label: 'Visual Studio Code' },
+  { value: EditorType.custom, label: <Trans>Commande personnalisée</Trans> },
+]
+
+// the placeholders of the custom editor command, kept out of the messages
+const { 0: file, 1: line, 2: column } = EDITOR_PLACEHOLDERS
+
 function SettingsPreferencesSection() {
+  const editor = useFormContext().watch('editor') as EditorType | undefined
+
   return (
     <SettingsSection
       id="settings-preferences"
@@ -137,6 +152,78 @@ function SettingsPreferencesSection() {
             )}
           />
         </div>
+        <Separator />
+        <FormField
+          name="editor"
+          render={({ field }) => (
+            <FormItem className="flex flex-col gap-3">
+              <FormLabel>
+                <Trans>Éditeur de scripts</Trans>
+              </FormLabel>
+              <FormControl>
+                <Select
+                  items={editorItems}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
+                  <SelectTrigger id="settings-editor" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {editorItems.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <p className="text-muted-foreground text-sm">
+          {editor === EditorType.system ? (
+            <Trans>
+              Un clic sur une erreur des logs de compilation ouvre le script
+              avec l'application associée aux fichiers .psc, sans aller à la
+              ligne.
+            </Trans>
+          ) : (
+            <Trans>
+              Un clic sur une erreur des logs de compilation ouvre le script à
+              sa ligne et sa colonne.
+            </Trans>
+          )}
+        </p>
+        {editor === EditorType.custom && (
+          <FormField
+            name="editorCommand"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>
+                  <Trans>Commande de l'éditeur</Trans>
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    id="settings-editor-command"
+                    className="font-mono text-xs"
+                    placeholder='"C:\Program Files\Notepad++\notepad++.exe" -n{line} -c{column} "{file}"'
+                    spellCheck={false}
+                    {...field}
+                  />
+                </FormControl>
+                <FormDescription>
+                  <Trans>
+                    {file}, {line} et {column} sont remplacés par le script, sa
+                    ligne et sa colonne. Sans {file}, le script est ajouté à la
+                    fin.
+                  </Trans>
+                </FormDescription>
+              </FormItem>
+            )}
+          />
+        )}
         <Separator />
         <FormField
           name="telemetry"

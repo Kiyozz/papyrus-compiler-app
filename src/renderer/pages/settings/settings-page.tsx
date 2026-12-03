@@ -26,6 +26,7 @@ import { GameType, toFlag } from '#common/game.ts'
 import { LogLevel } from '#common/log-level.ts'
 import { TelemetryEvent } from '#common/telemetry-event.ts'
 import { Theme } from '#common/theme.ts'
+import { isEditorType } from '#common/editor.ts'
 import { useApp } from '../../hooks/use-app'
 import { useTelemetry } from '../../hooks/use-telemetry'
 import SettingsAboutSection from './settings-about-section.tsx'
@@ -58,6 +59,7 @@ export function SettingsPage() {
       theme,
       locale,
       logLevel,
+      editor,
     },
     setConfig,
     refreshConfig,
@@ -79,6 +81,8 @@ export function SettingsPage() {
       theme,
       locale: toFormLocale(locale),
       logLevel,
+      editor: editor.type,
+      editorCommand: editor.command,
     },
     mode: 'onChange',
     delayError: 400,
@@ -130,6 +134,8 @@ export function SettingsPage() {
       theme,
       locale: toFormLocale(locale),
       logLevel,
+      editor: editor.type,
+      editorCommand: editor.command,
     }
 
     for (const [name, value] of Object.entries(values)) {
@@ -168,6 +174,8 @@ export function SettingsPage() {
     theme,
     locale,
     logLevel,
+    editor.type,
+    editor.command,
     form,
   ])
 
@@ -288,6 +296,26 @@ export function SettingsPage() {
 
             sentRef.current.logLevel = newLogLevel
             setConfig({ logLevel: newLogLevel })
+
+            break
+          }
+          case 'editor': {
+            const editorType = value.editor
+
+            if (!isEditorType(editorType)) {
+              return
+            }
+
+            sentRef.current.editor = editorType
+            setConfig({ editor: { type: editorType } })
+
+            break
+          }
+          case 'editorCommand': {
+            const command = (value.editorCommand ?? '').trim()
+
+            sentRef.current.editorCommand = command
+            debouncedSetConfig({ editor: { command } })
 
             break
           }

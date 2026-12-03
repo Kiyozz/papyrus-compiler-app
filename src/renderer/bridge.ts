@@ -137,6 +137,8 @@ export const bridge: Bridge = {
   shell: {
     openExternal: (href) => mainApi.shell.openExternal(href),
     showInFolder: (target) => mainApi.shell.showInFolder(target),
+    openInEditor: (location, base) =>
+      mainApi.shell.openInEditor(location, base),
   },
   recentFiles: {
     get: () => mainApi.recentFiles.get(),

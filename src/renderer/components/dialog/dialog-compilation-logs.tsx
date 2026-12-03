@@ -37,6 +37,8 @@ import {
 } from '@renderer/components/ui/tooltip.tsx'
 import { Badge } from '../ui/badge.tsx'
 import { useOpenCompiledFolder } from '@renderer/hooks/use-open-compiled-folder.ts'
+import { dirname } from '@renderer/utils/dirname.ts'
+import { CompilerOutputLine } from '../compiler-output-line.tsx'
 
 export function DialogCompilationLogs({
   children,
@@ -209,12 +211,11 @@ export function DialogCompilationLogs({
                         role="log"
                       >
                         {output.split('\n').map((outputLine, i) => (
-                          <span
-                            className="block select-text wrap-break-word text-balance font-mono text-xs leading-6"
+                          <CompilerOutputLine
                             key={i}
-                          >
-                            {outputLine}
-                          </span>
+                            line={outputLine}
+                            base={dirname(script.path)}
+                          />
                         ))}
                       </code>
                     </li>

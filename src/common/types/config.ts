@@ -12,6 +12,7 @@ import type {
 } from '../game'
 import type { LogLevel } from '../log-level'
 import type { Theme } from '../theme'
+import type { EditorType } from '../editor'
 
 interface Game {
   type: GameType
@@ -37,6 +38,13 @@ interface Telemetry {
   asked: boolean
 }
 
+interface ConfigEditor {
+  /** what opens a script from a message of the compilation logs */
+  type: EditorType
+  /** the command line of the custom editor, with {file}, {line} and {column} */
+  command: string
+}
+
 interface Setup {
   /** the setup wizard was walked through to its end at least once */
   done: boolean
@@ -49,6 +57,7 @@ export interface Config {
   groups: Group[]
   telemetry: Telemetry
   setup: Setup
+  editor: ConfigEditor
   theme: Theme
   locale: string
   logLevel: LogLevel
