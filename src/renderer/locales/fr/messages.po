@@ -57,7 +57,7 @@ msgid "Activer"
 msgstr "Activer"
 
 #: src/renderer/components/dialog/dialog-compilation-logs.tsx:236
-#: src/renderer/components/dialog/dialog-group.tsx:191
+#: src/renderer/components/dialog/dialog-group.tsx:252
 #: src/renderer/components/dialog/dialog-recent-files.tsx:290
 msgid "Annuler"
 msgstr "Annuler"
@@ -86,7 +86,7 @@ msgstr "Aucun identifiant, aucun contenu de script, aucun chemin de fichier ni n
 msgid "Aucun logs"
 msgstr "Aucun logs"
 
-#: src/renderer/pages/groups/groups-list-item.tsx:27
+#: src/renderer/pages/groups/groups-list-item.tsx:28
 msgid "Aucun scripts"
 msgstr "Aucun scripts"
 
@@ -185,7 +185,7 @@ msgstr "Copier avec succès"
 msgid "Creation Kit non installé"
 msgstr "Creation Kit non installé"
 
-#: src/renderer/components/dialog/dialog-group.tsx:194
+#: src/renderer/components/dialog/dialog-group.tsx:255
 msgid "Créer"
 msgstr "Créer"
 
@@ -228,9 +228,19 @@ msgstr "Données d'utilisation"
 msgid "Données d'utilisation anonymes"
 msgstr "Données d'utilisation anonymes"
 
+#: src/renderer/components/dialog/dialog-group.tsx:181
 #: src/renderer/pages/settings/settings-compilation.tsx:52
 msgid "Dossier de sortie"
 msgstr "Dossier de sortie"
+
+#. placeholder {0}: script.output
+#: src/renderer/pages/compilation/script-line.tsx:75
+msgid "Dossier de sortie : {0}"
+msgstr "Dossier de sortie : {0}"
+
+#: src/renderer/components/dialog/dialog-group.tsx:188
+msgid "Dossier de sortie des paramètres"
+msgstr "Dossier de sortie des paramètres"
 
 #: src/renderer/pages/settings/settings-game-section.tsx:76
 msgid "Dossier du jeu"
@@ -271,7 +281,7 @@ msgstr "Fermer"
 msgid "Fichiers récents"
 msgstr "Fichiers récents"
 
-#: src/renderer/components/dialog/dialog-group.tsx:175
+#: src/renderer/components/dialog/dialog-group.tsx:236
 msgid "Glisser-déposer vos scripts ici"
 msgstr "Glisser-déposer vos scripts ici"
 
@@ -384,6 +394,10 @@ msgstr "Le jeu est introuvable"
 #~ msgid "Le script extender est installé sans ses scripts sources."
 #~ msgstr "Le script extender est installé sans ses scripts sources."
 
+#: src/renderer/components/dialog/dialog-group.tsx:203
+msgid "Les scripts chargés depuis ce groupe y seront compilés. Laissez vide pour utiliser le dossier de sortie des paramètres."
+msgstr "Les scripts chargés depuis ce groupe y seront compilés. Laissez vide pour utiliser le dossier de sortie des paramètres."
+
 #: src/renderer/pages/compilation/compilation-page.tsx:206
 msgid "Les scripts sources du script extender sont introuvables."
 msgstr "Les scripts sources du script extender sont introuvables."
@@ -400,7 +414,7 @@ msgstr "Logs de compilation"
 msgid "Mode watch"
 msgstr "Mode watch"
 
-#: src/renderer/components/dialog/dialog-group.tsx:194
+#: src/renderer/components/dialog/dialog-group.tsx:255
 #: src/renderer/pages/groups/groups-list-item-menu.tsx:47
 msgid "Modifier"
 msgstr "Modifier"
@@ -409,7 +423,7 @@ msgstr "Modifier"
 msgid "Niveau de log"
 msgstr "Niveau de log"
 
-#: src/renderer/components/dialog/dialog-group.tsx:143
+#: src/renderer/components/dialog/dialog-group.tsx:173
 msgid "Nom"
 msgstr "Nom"
 
@@ -445,8 +459,8 @@ msgstr "Ouvrir le dossier"
 
 #: src/renderer/components/dialog/dialog-compilation-logs.tsx:184
 #: src/renderer/components/dialog/dialog-compilation-logs.tsx:191
-#: src/renderer/pages/compilation/script-line.tsx:72
-#: src/renderer/pages/compilation/script-line.tsx:80
+#: src/renderer/pages/compilation/script-line.tsx:96
+#: src/renderer/pages/compilation/script-line.tsx:104
 msgid "Ouvrir le dossier du script compilé"
 msgstr "Ouvrir le dossier du script compilé"
 
@@ -539,8 +553,8 @@ msgstr "Relancer l'assistant de configuration"
 msgid "Remplace le chemin du script, votre nom d'utilisateur et le nom de votre ordinateur dans l'en-tête du fichier .pex par des caractères aléatoires."
 msgstr "Remplace le chemin du script, votre nom d'utilisateur et le nom de votre ordinateur dans l'en-tête du fichier .pex par des caractères aléatoires."
 
-#: src/renderer/components/dialog/dialog-group.tsx:162
-#: src/renderer/pages/compilation/script-line.tsx:89
+#: src/renderer/components/dialog/dialog-group.tsx:223
+#: src/renderer/pages/compilation/script-line.tsx:113
 msgid "Retirer"
 msgstr "Retirer"
 
@@ -560,6 +574,7 @@ msgstr "Scripts sources introuvables"
 msgid "Scripts sources non extraits"
 msgstr "Scripts sources non extraits"
 
+#: src/renderer/components/dialog/dialog-group.tsx:195
 #: src/renderer/components/dialog/dialog-setup.tsx:180
 #: src/renderer/components/dialog/dialog-text-field.tsx:61
 msgid "Sélectionner un dossier"

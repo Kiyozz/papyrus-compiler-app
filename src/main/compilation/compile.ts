@@ -18,6 +18,7 @@ import { generateCompilerCmd } from '../utils/generate-compiler-cmd.util'
 import type { ExecException } from '../exceptions/exec.exception'
 import { Compiler } from '#main/compilation/compiler.ts'
 import type { CompileResult } from '#main/compilation/compiler.ts'
+import type { CompileOptions } from '#common/types/compilation-result.ts'
 import { inject } from '#main/inject.ts'
 import { toSlash } from '../slash'
 import { resolveScript } from '../utils/script-namespace.util'
@@ -42,7 +43,10 @@ class PapyrusCompilerService implements Compiler {
     this.#settingsStore = settingsStore
   }
 
-  async compile(scriptPath: string): Promise<CompileResult> {
+  async compile(
+    scriptPath: string,
+    options: CompileOptions = {},
+  ): Promise<CompileResult> {
     this.#logger.info('compiling', scriptPath)
 
     const { path: gamePath, type: gameType } = this.#settingsStore.get('game')
@@ -58,10 +62,12 @@ class PapyrusCompilerService implements Compiler {
     const dataFolder = path.join(gamePath, 'Data')
     const gameSource = toSource(gameType)
     const gameSourceAbsolute = path.join(dataFolder, gameSource)
+    // a group can send its scripts to a folder of its own, the folder of the
+    // settings then the game one apply otherwise
     const resolvedOutput =
-      outputPath.trim() === ''
-        ? path.join(gamePath, 'Data/Scripts')
-        : outputPath
+      [options.output, outputPath]
+        .map((o) => o?.trim() ?? '')
+        .find((o) => o !== '') ?? path.join(gamePath, 'Data/Scripts')
     // the compiler mirrors the namespace as folders under the output:
     // `Mod:Sub:Script` is written to `<output>/Mod/Sub/Script.pex`
     const pexPath = `${path.join(

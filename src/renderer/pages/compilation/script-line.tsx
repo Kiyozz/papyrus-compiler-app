@@ -7,7 +7,14 @@ import { useSettings } from '@renderer/pages/settings/use-settings.tsx'
 import type { ScriptRenderer } from '@renderer/types'
 import { IconFromStatus } from '@renderer/utils/scripts/from-status.tsx'
 import { isRunningScript } from '@renderer/utils/scripts/status.ts'
-import { FolderOpenIcon, PlayIcon, TrashIcon } from 'lucide-react'
+import {
+  FolderOpenIcon,
+  FolderOutputIcon,
+  PlayIcon,
+  TrashIcon,
+} from 'lucide-react'
+import { Badge } from '@renderer/components/ui/badge.tsx'
+import { tailPath } from '@renderer/utils/tail-path.ts'
 import { Trans, useLingui } from '@lingui/react/macro'
 import { useOpenCompiledFolder } from '@renderer/hooks/use-open-compiled-folder.ts'
 import {
@@ -57,8 +64,25 @@ function ScriptLine({
         <PlayIcon className="size-3.5" />
       </Button>
       <span className="flex-1 font-mono text-sm">{script.name}</span>
-      <IconFromStatus script={script} className="size-4" />
       <TooltipProvider delay={500}>
+        {script.output !== undefined && (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Badge
+                  variant="outline"
+                  className="max-w-56"
+                  aria-label={t`Dossier de sortie : ${script.output}`}
+                />
+              }
+            >
+              <FolderOutputIcon data-icon="inline-start" />
+              <span className="truncate">{tailPath(script.output)}</span>
+            </TooltipTrigger>
+            <TooltipContent>{script.output}</TooltipContent>
+          </Tooltip>
+        )}
+        <IconFromStatus script={script} className="size-4" />
         <Tooltip disableHoverablePopup>
           <TooltipTrigger
             render={

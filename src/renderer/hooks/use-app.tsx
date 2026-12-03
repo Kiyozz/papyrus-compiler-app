@@ -63,6 +63,7 @@ function AppProvider({ children }: React.PropsWithChildren) {
                 path: s.path,
               }
             }),
+            g.output,
           ),
       )
     },

@@ -127,6 +127,40 @@ describe('PapyrusCompilerService.compile', () => {
     expect(result.pexPath).toBe(join(output, 'Quest.pex'))
   })
 
+  it('compiles to the output folder of the group over the one of the settings', async () => {
+    const groupOutput = join(temp.root, 'MyMod/Scripts')
+    const { service } = await setup({
+      game: GameType.se,
+      output: join(temp.root, 'Out'),
+    })
+    const script = await temp.file('Mods/Quest.psc')
+
+    const result = await service.compile(script, { output: groupOutput })
+
+    expect(execute.mock.lastCall?.[0]).toContain(`-o="${groupOutput}"`)
+    expect(result.pexPath).toBe(join(groupOutput, 'Quest.pex'))
+  })
+
+  it('falls back to the output folder of the settings when the group one is blank', async () => {
+    const output = join(temp.root, 'Out')
+    const { service } = await setup({ game: GameType.se, output })
+    const script = await temp.file('Mods/Quest.psc')
+
+    const result = await service.compile(script, { output: '   ' })
+
+    expect(execute.mock.lastCall?.[0]).toContain(`-o="${output}"`)
+    expect(result.pexPath).toBe(join(output, 'Quest.pex'))
+  })
+
+  it('falls back to Data/Scripts when neither the group nor the settings has an output', async () => {
+    const { service, gamePath } = await setup({ game: GameType.se })
+    const script = await temp.file('Mods/Quest.psc')
+
+    const result = await service.compile(script, { output: '' })
+
+    expect(result.pexPath).toBe(join(gamePath, 'Data/Scripts/Quest.pex'))
+  })
+
   it('compiles a namespaced Fallout 4 script with the Base and User roots', async () => {
     const { service, gamePath } = await setup({
       game: GameType.fo4,

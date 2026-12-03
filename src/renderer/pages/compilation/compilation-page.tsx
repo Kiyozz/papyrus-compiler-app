@@ -174,7 +174,7 @@ export function CompilationPage() {
     }
 
     setScripts((scriptList) =>
-      uniqScripts(scriptsToRenderer(scriptList, group.scripts)),
+      uniqScripts(scriptsToRenderer(scriptList, group.scripts, group.output)),
     )
   }
 
