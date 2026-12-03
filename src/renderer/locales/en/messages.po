@@ -57,12 +57,12 @@ msgid "Activer"
 msgstr "Enable"
 
 #: src/renderer/components/dialog/dialog-compilation-logs.tsx:236
-#: src/renderer/components/dialog/dialog-group.tsx:191
+#: src/renderer/components/dialog/dialog-group.tsx:252
 #: src/renderer/components/dialog/dialog-recent-files.tsx:290
 msgid "Annuler"
 msgstr "Cancel"
 
-#: src/renderer/pages/settings/settings-compilation.tsx:65
+#: src/renderer/pages/settings/settings-compilation.tsx:71
 msgid "Anonymiser les scripts compilés"
 msgstr "Anonymize compiled scripts"
 
@@ -86,7 +86,7 @@ msgstr "No identifier, script content, file path or username is ever sent."
 msgid "Aucun logs"
 msgstr "No logs"
 
-#: src/renderer/pages/groups/groups-list-item.tsx:27
+#: src/renderer/pages/groups/groups-list-item.tsx:28
 msgid "Aucun scripts"
 msgstr "No scripts"
 
@@ -161,7 +161,7 @@ msgstr "Compiler in use"
 
 #: src/renderer/components/app-sidebar.tsx:34
 #: src/renderer/pages/compilation/compilation-page.tsx:242
-#: src/renderer/pages/settings/settings-compilation.tsx:22
+#: src/renderer/pages/settings/settings-compilation.tsx:25
 msgid "Compilation"
 msgstr "Compilation"
 
@@ -181,7 +181,7 @@ msgstr "Successfully copied"
 msgid "Creation Kit non installé"
 msgstr "Creation Kit not installed"
 
-#: src/renderer/components/dialog/dialog-group.tsx:194
+#: src/renderer/components/dialog/dialog-group.tsx:255
 msgid "Créer"
 msgstr "Create"
 
@@ -224,9 +224,19 @@ msgstr "Telemetry"
 msgid "Données d'utilisation anonymes"
 msgstr "Anonymous usage data"
 
-#: src/renderer/pages/settings/settings-compilation.tsx:49
+#: src/renderer/components/dialog/dialog-group.tsx:181
+#: src/renderer/pages/settings/settings-compilation.tsx:52
 msgid "Dossier de sortie"
 msgstr "Output folder"
+
+#. placeholder {0}: script.output
+#: src/renderer/pages/compilation/script-line.tsx:75
+msgid "Dossier de sortie : {0}"
+msgstr "Output folder: {0}"
+
+#: src/renderer/components/dialog/dialog-group.tsx:188
+msgid "Dossier de sortie des paramètres"
+msgstr "Output folder of the settings"
 
 #: src/renderer/pages/settings/settings-game-section.tsx:76
 msgid "Dossier du jeu"
@@ -267,7 +277,7 @@ msgstr "Close"
 msgid "Fichiers récents"
 msgstr "Recent files"
 
-#: src/renderer/components/dialog/dialog-group.tsx:175
+#: src/renderer/components/dialog/dialog-group.tsx:236
 msgid "Glisser-déposer vos scripts ici"
 msgstr "Drop your scripts files here"
 
@@ -330,7 +340,7 @@ msgstr "The compilation may fail"
 msgid "La documentation de PCA est en ligne : installation, configuration des jeux, Mod Organizer 2 et erreurs de compilation courantes."
 msgstr "PCA's documentation is online: install, game setup, Mod Organizer 2 and common compilation errors."
 
-#: src/renderer/pages/settings/settings-compilation.tsx:51
+#: src/renderer/pages/settings/settings-compilation.tsx:54
 msgid "Laissez vide pour utiliser le dossier par défaut du jeu (Data/Scripts)."
 msgstr "Leave empty to use the default game folder (Data/Scripts)."
 
@@ -380,6 +390,10 @@ msgstr "The game cannot be found"
 #~ msgid "Le script extender est installé sans ses scripts sources."
 #~ msgstr "The script extender is installed without its source scripts."
 
+#: src/renderer/components/dialog/dialog-group.tsx:203
+msgid "Les scripts chargés depuis ce groupe y seront compilés. Laissez vide pour utiliser le dossier de sortie des paramètres."
+msgstr "Scripts loaded from this group are compiled there. Leave empty to use the output folder of the settings."
+
 #: src/renderer/pages/compilation/compilation-page.tsx:201
 msgid "Les scripts sources du script extender sont introuvables."
 msgstr "The script extender source scripts cannot be found."
@@ -392,7 +406,7 @@ msgstr "Logs"
 msgid "Logs de compilation"
 msgstr "Compilation logs"
 
-#: src/renderer/components/dialog/dialog-group.tsx:194
+#: src/renderer/components/dialog/dialog-group.tsx:255
 #: src/renderer/pages/groups/groups-list-item-menu.tsx:47
 msgid "Modifier"
 msgstr "Edit"
@@ -401,11 +415,11 @@ msgstr "Edit"
 msgid "Niveau de log"
 msgstr "Log level"
 
-#: src/renderer/components/dialog/dialog-group.tsx:143
+#: src/renderer/components/dialog/dialog-group.tsx:173
 msgid "Nom"
 msgstr "Name"
 
-#: src/renderer/pages/settings/settings-compilation.tsx:31
+#: src/renderer/pages/settings/settings-compilation.tsx:34
 msgid "Nombre de scripts compilés simultanéments"
 msgstr "Number of concurrently compiled scripts"
 
@@ -437,8 +451,8 @@ msgstr "Open the folder"
 
 #: src/renderer/components/dialog/dialog-compilation-logs.tsx:184
 #: src/renderer/components/dialog/dialog-compilation-logs.tsx:191
-#: src/renderer/pages/compilation/script-line.tsx:72
-#: src/renderer/pages/compilation/script-line.tsx:80
+#: src/renderer/pages/compilation/script-line.tsx:96
+#: src/renderer/pages/compilation/script-line.tsx:104
 msgid "Ouvrir le dossier du script compilé"
 msgstr "Open the compiled script folder"
 
@@ -515,7 +529,7 @@ msgstr "Which game do you want to mod?"
 msgid "Rafraîchir"
 msgstr "Refresh"
 
-#: src/renderer/pages/settings/settings-compilation.tsx:37
+#: src/renderer/pages/settings/settings-compilation.tsx:40
 msgid "Réduisez si vous rencontrez des blocages quand vous lancez la compilation"
 msgstr "Reduce if you experience latency when starting the compilation"
 
@@ -527,12 +541,12 @@ msgstr "Decline"
 msgid "Relancer l'assistant de configuration"
 msgstr "Run the setup wizard again"
 
-#: src/renderer/pages/settings/settings-compilation.tsx:75
+#: src/renderer/pages/settings/settings-compilation.tsx:81
 msgid "Remplace le chemin du script, votre nom d'utilisateur et le nom de votre ordinateur dans l'en-tête du fichier .pex par des caractères aléatoires."
 msgstr "Replaces the script path, your user name and your computer name in the .pex header with random characters."
 
-#: src/renderer/components/dialog/dialog-group.tsx:162
-#: src/renderer/pages/compilation/script-line.tsx:89
+#: src/renderer/components/dialog/dialog-group.tsx:223
+#: src/renderer/pages/compilation/script-line.tsx:113
 msgid "Retirer"
 msgstr "Remove"
 
@@ -552,8 +566,9 @@ msgstr "Source scripts not found"
 msgid "Scripts sources non extraits"
 msgstr "Source scripts not extracted"
 
+#: src/renderer/components/dialog/dialog-group.tsx:195
 #: src/renderer/components/dialog/dialog-setup.tsx:180
-#: src/renderer/components/dialog/dialog-text-field.tsx:58
+#: src/renderer/components/dialog/dialog-text-field.tsx:61
 msgid "Sélectionner un dossier"
 msgstr "Select a folder"
 

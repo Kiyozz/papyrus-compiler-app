@@ -90,33 +90,37 @@ function CompilationProvider({ children }: React.PropsWithChildren) {
         // eslint-disable-next-line no-await-in-loop
         await Promise.all(
           partialScripts.map(async (s: ScriptRenderer) => {
-            await bridge.compilation.start(s.path, (result) => {
-              setCompilationScripts((cs: ScriptRenderer[]) =>
-                cs.map((c) =>
-                  c.id === s.id
-                    ? {
-                        ...c,
-                        status: result.success
-                          ? ScriptStatus.success
-                          : ScriptStatus.failed,
-                        pexPath: result.pexPath,
-                      }
-                    : c,
-                ),
-              )
+            await bridge.compilation.start(
+              s.path,
+              (result) => {
+                setCompilationScripts((cs: ScriptRenderer[]) =>
+                  cs.map((c) =>
+                    c.id === s.id
+                      ? {
+                          ...c,
+                          status: result.success
+                            ? ScriptStatus.success
+                            : ScriptStatus.failed,
+                          pexPath: result.pexPath,
+                        }
+                      : c,
+                  ),
+                )
 
-              setCompilationLogs((cl) => {
-                return [
-                  {
-                    script: s,
-                    output: result.output,
-                    success: result.success,
-                    pexPath: result.pexPath,
-                  },
-                  ...cl,
-                ]
-              })
-            })
+                setCompilationLogs((cl) => {
+                  return [
+                    {
+                      script: s,
+                      output: result.output,
+                      success: result.success,
+                      pexPath: result.pexPath,
+                    },
+                    ...cl,
+                  ]
+                })
+              },
+              { output: s.output },
+            )
           }),
         )
       }

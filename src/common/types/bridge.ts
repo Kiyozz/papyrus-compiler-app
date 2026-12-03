@@ -7,7 +7,7 @@ import type {
   TelemetryEvent,
   TelemetryEventProperties,
 } from '../telemetry-event'
-import type { CompilationResult } from './compilation-result'
+import type { CompilationResult, CompileOptions } from './compilation-result'
 import type { Diagnostic, ExtractResult } from './diagnostic'
 import type { Config } from './config'
 import type { DialogType } from './dialog'
@@ -68,6 +68,7 @@ export interface Bridge {
     start: (
       script: string,
       onFinish: (result: CompilationResult) => void,
+      options?: CompileOptions,
     ) => Promise<void>
   }
 

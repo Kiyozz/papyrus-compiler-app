@@ -111,8 +111,8 @@ export class MainApi {
       },
       isProduction: () => Promise.resolve(new IsProductionHandler().listen()),
       compilation: {
-        start: async (script, onFinish) => {
-          const result = await scriptCompileEvent.run(script)
+        start: async (script, onFinish, options) => {
+          const result = await scriptCompileEvent.run(script, options)
           onFinish(result)
         },
       },

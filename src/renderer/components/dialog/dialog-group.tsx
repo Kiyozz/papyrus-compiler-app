@@ -3,7 +3,7 @@
  */
 
 import is from '@sindresorhus/is'
-import { SearchIcon, Trash2Icon } from 'lucide-react'
+import { FolderIcon, SearchIcon, Trash2Icon } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import type { ChangeEvent, KeyboardEvent, SubmitEvent } from 'react'
 
@@ -16,6 +16,10 @@ import {
   DialogTitle,
 } from '@renderer/components/ui/dialog.tsx'
 import { Input } from '@renderer/components/ui/input.tsx'
+import { Label } from '@renderer/components/ui/label.tsx'
+import { bridge } from '@renderer/bridge.ts'
+import { useApp } from '@renderer/hooks/use-app.tsx'
+import { Logger } from '@renderer/lib/logger.ts'
 import { ScrollArea } from '@renderer/components/ui/scroll-area.tsx'
 import { useDrop, useSetDrop } from '@renderer/hooks/use-drop.tsx'
 import { useTelemetry } from '@renderer/hooks/use-telemetry.tsx'
@@ -25,6 +29,8 @@ import { uniqScripts } from '@renderer/utils/scripts/uniq-scripts.ts'
 import { TelemetryEvent } from '#common/telemetry-event.ts'
 import type { Script } from '#common/types/script.ts'
 import { Trans, useLingui } from '@lingui/react/macro'
+
+const logger = new Logger('DialogGroup')
 
 interface DialogGroupProps {
   onGroupAdd: (group: Group) => void
@@ -44,6 +50,8 @@ function DialogGroup({
   const { t } = useLingui()
   const [name, setName] = useState('')
   const [scripts, setScripts] = useState<Script[]>([])
+  const [output, setOutput] = useState('')
+  const { config } = useApp()
   const [isEdit, setEdit] = useState(false)
   const { send } = useTelemetry()
   const { drop, isFileDialogActive } = useDrop()
@@ -57,12 +65,12 @@ function DialogGroup({
     }
 
     if (isEdit && group) {
-      onGroupEdit(group.name, new Group(name.trim(), scripts))
+      onGroupEdit(group.name, new Group(name.trim(), scripts, output))
 
       return
     }
 
-    onGroupAdd(new Group(name.trim(), scripts))
+    onGroupAdd(new Group(name.trim(), scripts, output))
   }
 
   const onDialogKeyDown = (evt: KeyboardEvent) => {
@@ -77,6 +85,7 @@ function DialogGroup({
       if (!group) {
         setName('')
         setScripts([])
+        setOutput('')
         setEdit(false)
 
         return
@@ -84,6 +93,7 @@ function DialogGroup({
 
       setName(group.name)
       setScripts(group.scripts)
+      setOutput(group.output)
       setEdit(true)
     }
   }, [isOpen, group])
@@ -101,6 +111,26 @@ function DialogGroup({
 
     if (is.string(value)) {
       setName(value)
+    }
+  }
+
+  const onClickSelectOutput = async () => {
+    try {
+      // the picker opens on the folder of the group, then on the one of the
+      // settings, then on the game folder: Windows otherwise reopens its last
+      // folder, which can be out of reach under MO2
+      const folder = await bridge.dialog.select(
+        'folder',
+        [output, config.compilation.output, config.game.path]
+          .map((o) => o.trim())
+          .find((o) => o !== ''),
+      )
+
+      if (folder !== null) {
+        setOutput(folder)
+      }
+    } catch (err) {
+      logger.error(err)
     }
   }
 
@@ -144,6 +174,37 @@ function DialogGroup({
               value={name}
               className="no-drag"
             />
+          </div>
+
+          <div className="flex flex-col gap-2 px-6">
+            <Label htmlFor="group-output">
+              <Trans>Dossier de sortie</Trans>
+            </Label>
+            <div className="relative">
+              <Input
+                id="group-output"
+                name="group-output"
+                className="no-drag pl-10 text-xs"
+                placeholder={t`Dossier de sortie des paramètres`}
+                value={output}
+                onChange={(evt) => setOutput(evt.currentTarget.value)}
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={t`Sélectionner un dossier`}
+                className="-translate-y-1/2 absolute top-1/2 left-0 rounded-r-none"
+                onClick={() => void onClickSelectOutput()}
+              >
+                <FolderIcon className="size-4" />
+              </Button>
+            </div>
+            <p className="text-muted-foreground text-xs">
+              <Trans>
+                Les scripts chargés depuis ce groupe y seront compilés. Laissez
+                vide pour utiliser le dossier de sortie des paramètres.
+              </Trans>
+            </p>
           </div>
 
           {scripts.length > 0 ? (

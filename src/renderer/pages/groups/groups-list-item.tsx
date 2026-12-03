@@ -5,6 +5,7 @@
 import type { Group } from '@renderer/types/index.ts'
 import type { MouseEvent, ReactNode } from 'react'
 import { Trans } from '@lingui/react/macro'
+import { FolderOutputIcon } from 'lucide-react'
 import GroupsListItemMenu from './groups-list-item-menu'
 
 interface GroupsListItemProps {
@@ -41,8 +42,14 @@ function GroupsListItem({
   return (
     <li className="flex items-center gap-2 p-1 first:rounded-t-xl last:rounded-b-xl">
       <GroupsListItemMenu onDelete={onDelete(group)} onEdit={onEdit(group)} />
-      <div className="flex grow flex-col">
+      <div className="flex min-w-0 grow flex-col">
         <span className="text-sm">{group.name}</span>
+        {group.hasOutput && (
+          <span className="flex items-center gap-1 text-muted-foreground text-xs">
+            <FolderOutputIcon className="size-3 shrink-0" />
+            <span className="truncate">{group.output}</span>
+          </span>
+        )}
         {secondaryText && (
           <span className="text-muted-foreground text-sm">{secondaryText}</span>
         )}

@@ -10,4 +10,6 @@ export type ScriptRenderer = Script & {
   status: ScriptStatus
   /** absolute path of the pex of the last run, undefined when it failed */
   pexPath?: string
+  /** output folder of the group the script was loaded from */
+  output?: string
 }
