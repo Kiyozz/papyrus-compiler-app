@@ -53,11 +53,10 @@ describe('ScriptWatcher', () => {
     const script = await temp.file('Foo.psc', 'v1')
 
     await watcher.set([script])
-
-    for (const content of ['v2', 'v3', 'v4']) {
-      // oxlint-disable-next-line no-await-in-loop
-      await save(script, content)
-    }
+    await save(script, 'v2')
+    // the writes of one save follow each other with no pause
+    await writeFile(script, 'v3')
+    await writeFile(script, 'v4')
 
     await vi.waitFor(() => expect(onChange).toHaveBeenCalled())
     await sleep(QUIET)
