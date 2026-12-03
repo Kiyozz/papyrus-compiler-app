@@ -9,9 +9,13 @@ import { TelemetryEvent } from '#common/telemetry-event.ts'
 import type { TelemetryEventProperties } from '#common/telemetry-event.ts'
 import { Logger } from '../logger.ts'
 import { sanitizeProperties } from './sanitize.ts'
+import { parseRetryAfter } from './retry-after.ts'
 import { SettingsStore } from '#main/store/settings/store.ts'
 import { Env } from '#main/env.ts'
 import { inject } from '#main/inject.ts'
+
+/** attempts after the first one when the API answers 429 */
+const MAX_RATE_LIMIT_RETRIES = 3
 
 interface Params<E extends TelemetryEvent> {
   name: E
@@ -29,6 +33,8 @@ export class Telemetry {
   })
   #isActive: boolean
   #isOnline = true
+  /** timestamp before which nothing is sent, set from a 429 Retry-After */
+  #retryAt = 0
 
   constructor(settingsStore: SettingsStore, env: Env) {
     this.#isActive = settingsStore.get('telemetry.active')
@@ -104,18 +110,7 @@ export class Telemetry {
       this.#telemetryQueue.push(async () => {
         try {
           this.#logger.debug('send telemetry data', payloadWithoutAppKey)
-          const response = await net.fetch(`${this.#api}${endpoint}`, {
-            method,
-            body: JSON.stringify(payload),
-            headers: Telemetry._getHeaders(),
-          })
-
-          if (!response.ok) {
-            this.#logger.debug(
-              "can't send telemetry data",
-              await Telemetry._getData(response),
-            )
-          }
+          await this.#fetchWithRateLimit(endpoint, method, payload)
 
           resolve()
         } catch (error) {
@@ -132,6 +127,59 @@ export class Telemetry {
         }
       })
     })
+  }
+
+  /**
+   * Sends the request, and on 429 waits for Retry-After before trying again.
+   * The wait holds back every queued event, not only this one.
+   */
+  async #fetchWithRateLimit(
+    endpoint: string,
+    method: 'POST' | 'PUT',
+    payload: Record<string, unknown>,
+  ): Promise<void> {
+    for (let attempt = 1; ; attempt++) {
+      await this.#waitForRateLimit()
+
+      if (!this.#isActive || !this.#isOnline) {
+        this.#logger.info('telemetry is disabled: not sent')
+
+        return
+      }
+
+      const response = await net.fetch(`${this.#api}${endpoint}`, {
+        method,
+        body: JSON.stringify(payload),
+        headers: Telemetry._getHeaders(),
+      })
+
+      if (response.status === 429 && attempt <= MAX_RATE_LIMIT_RETRIES) {
+        const wait = parseRetryAfter(response.headers.get('Retry-After'))
+        this.#retryAt = Math.max(this.#retryAt, Date.now() + wait)
+        this.#logger.info(
+          `telemetry rate limited: retrying in ${Math.ceil(wait / 1000)}s`,
+        )
+
+        continue
+      }
+
+      if (!response.ok) {
+        this.#logger.debug(
+          "can't send telemetry data",
+          await Telemetry._getData(response),
+        )
+      }
+
+      return
+    }
+  }
+
+  async #waitForRateLimit(): Promise<void> {
+    const wait = this.#retryAt - Date.now()
+
+    if (wait > 0) {
+      await new Promise((resolve) => setTimeout(resolve, wait))
+    }
   }
 
   private static _getHeaders(): Headers {
