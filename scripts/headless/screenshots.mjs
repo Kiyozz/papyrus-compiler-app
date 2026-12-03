@@ -5,9 +5,10 @@
 // Runs the built app headless and takes screenshots, for pull requests made
 // from a cloud session. See README.md next to this file.
 //
-//   xvfb-run -a -s "-screen 0 1280x800x24" node scripts/headless/screenshots.mjs <steps.mjs> [out-dir]
+//   xvfb-run -a -s "-screen 0 1280x800x24" node scripts/headless/screenshots.mjs [--video] <steps.mjs> [out-dir]
 //
-// The steps module default-exports `async ({ win, shot, fixture }) => {}`.
+// The steps module default-exports `async ({ win, shot, pause, fixture }) => {}`.
+// With --video, the run is also recorded and saved as demo.mp4 and demo.gif.
 
 import { execSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -18,11 +19,15 @@ import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 
 const root = path.resolve(import.meta.dirname, '../..')
-const [stepsPath, outDir = path.join(root, 'var/screenshots')] =
-  process.argv.slice(2)
+const args = process.argv.slice(2)
+const video = args.includes('--video')
+const [stepsPath, outDir = path.join(root, 'var/screenshots')] = args.filter(
+  (a) => a !== '--video',
+)
+const size = { width: 1100, height: 720 }
 
 if (!stepsPath) {
-  console.error('usage: screenshots.mjs <steps.mjs> [out-dir]')
+  console.error('usage: screenshots.mjs [--video] <steps.mjs> [out-dir]')
   process.exit(1)
 }
 
@@ -121,12 +126,45 @@ const app = await _electron.launch({
     XDG_CONFIG_HOME: path.join(home, '.config'),
     ELECTRON_IS_DEV: '0',
   },
+  ...(video ? { recordVideo: { dir: path.join(work, 'video'), size } } : {}),
 })
+const launchedAt = Date.now()
 const win = await app.firstWindow()
 
-await win.setViewportSize({ width: 1100, height: 720 })
+await win.setViewportSize(size)
 await win.waitForLoadState('domcontentloaded')
 await win.waitForTimeout(3000)
+
+if (video) {
+  // a headless recording has no pointer: draw one that follows the mouse and
+  // pulses on click, so the viewer sees what is clicked
+  await win.evaluate(() => {
+    const dot = document.createElement('div')
+    dot.style.cssText =
+      'position:fixed;z-index:2147483647;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff;box-shadow:0 0 6px #000;pointer-events:none;transition:transform .12s;left:-50px;top:-50px'
+    document.documentElement.append(dot)
+    addEventListener(
+      'mousemove',
+      (e) => {
+        dot.style.left = `${e.clientX}px`
+        dot.style.top = `${e.clientY}px`
+      },
+      true,
+    )
+    addEventListener(
+      'mousedown',
+      () => (dot.style.transform = 'scale(.6)'),
+      true,
+    )
+    addEventListener('mouseup', () => (dot.style.transform = ''), true)
+  })
+}
+
+// the recording starts with the app loading: it is cut from the video
+const startOffset = (Date.now() - launchedAt) / 1000
+
+/** a beat for the viewer of the video, a short wait otherwise */
+const pause = (ms = 800) => win.waitForTimeout(video ? ms : 100)
 
 const shot = async (name) => {
   await win.waitForTimeout(600)
@@ -134,13 +172,31 @@ const shot = async (name) => {
 }
 
 try {
-  await steps.default({ win, shot, fixture })
+  await steps.default({ win, shot, pause, fixture })
 } catch (e) {
   console.error(e)
   await shot('error')
   process.exitCode = 1
 } finally {
   await app.close()
+
+  if (video) {
+    // the webm is only complete once the app is closed
+    const webm = await win.video().path()
+    const mp4 = path.join(outDir, 'demo.mp4')
+    const gif = path.join(outDir, 'demo.gif')
+    const ffmpeg = (cmd) => execSync(`ffmpeg -y -loglevel error ${cmd}`)
+
+    // mp4 for GitHub (drag it into a PR), gif where a video does not play
+    ffmpeg(
+      `-ss ${startOffset} -i "${webm}" -c:v libx264 -pix_fmt yuv420p -movflags +faststart -crf 23 "${mp4}"`,
+    )
+    ffmpeg(
+      `-ss ${startOffset} -i "${webm}" -vf "fps=12,scale=880:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5" "${gif}"`,
+    )
+    console.log('video in', mp4, 'and', gif)
+  }
+
   fs.rmSync(work, { recursive: true, force: true })
 }
 

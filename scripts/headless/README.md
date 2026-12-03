@@ -12,7 +12,22 @@ xvfb-run -a -s "-screen 0 1280x800x24" \
 
 Screenshots land in `var/screenshots` (or the folder given as second argument).
 
-A steps module default-exports `async ({ win, shot, fixture }) => {}` and can
+## Video
+
+Add `--video` to also record the run: `demo.mp4` (drop it into a PR
+description, GitHub plays it) and `demo.gif` land next to the screenshots. The
+app loading is cut from the start. Use `pause(ms)` between actions so a viewer
+can follow: it waits only in video mode. A pointer is drawn on the page in
+video mode, so it also shows in the screenshots of that run.
+
+```sh
+xvfb-run -a -s "-screen 0 1280x800x24" \
+  node scripts/headless/screenshots.mjs --video scripts/headless/steps/group-output.mjs
+```
+
+## Steps
+
+A steps module default-exports `async ({ win, shot, pause, fixture }) => {}` and can
 export `config(fixture)`, merged into the settings before launch: create the
 scripts it needs with `fixture.touch(path)`. See `steps/group-output.mjs`.
 

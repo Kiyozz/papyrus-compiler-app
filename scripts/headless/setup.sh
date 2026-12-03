@@ -23,10 +23,16 @@ if [ ! -x node_modules/electron/dist/electron ]; then
   node node_modules/electron/install.js || node node_modules/electron/install.js
 fi
 
-command -v Xvfb >/dev/null || {
-  echo "Xvfb is missing: apt-get install -y xvfb" >&2
-  exit 1
-}
+for tool in Xvfb ffmpeg; do
+  command -v "$tool" >/dev/null && continue
+  # ffmpeg only turns the --video recordings into mp4 and gif
+  if [ "$(id -u)" = 0 ]; then
+    apt-get update -qq && apt-get install -y -qq "$( [ "$tool" = Xvfb ] && echo xvfb || echo ffmpeg )"
+  else
+    echo "$tool is missing: apt-get install -y xvfb ffmpeg" >&2
+    exit 1
+  fi
+done
 
 pnpm lingui:compile:main
 npx electron-tsdown build
