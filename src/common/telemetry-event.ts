@@ -2,6 +2,7 @@
  * 2022-2026 Kiyozz.
  */
 
+import type { EditorType } from './editor'
 import type { GameType } from './game'
 
 export enum TelemetryEvent {
@@ -12,6 +13,7 @@ export enum TelemetryEvent {
   compilationListEmpty = 'Compilation.ListEmpty',
   compilationLogsCopy = 'Compilation.LogsCopy',
   compilationOpenCompiledFolder = 'Compilation.OpenCompiledFolder',
+  compilationOpenInEditor = 'Compilation.OpenInEditor',
   compilationPlay = 'Compilation.Play',
   compilationSinglePlay = 'Compilation.SinglePlay',
   compilationRemoveScript = 'Compilation.RemoveScript',
@@ -53,6 +55,7 @@ export interface TelemetryEventProperties {
   [TelemetryEvent.compilationOpenCompiledFolder]: {
     from: 'logs' | 'script-line'
   }
+  [TelemetryEvent.compilationOpenInEditor]: { editor: EditorType }
   [TelemetryEvent.compilationPlay]: {
     scripts: number
     concurrentScripts: number

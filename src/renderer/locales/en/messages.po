@@ -39,6 +39,10 @@ msgstr "{0} keeps its source scripts in Data\\Source\\Scripts, and the Creation 
 msgid "{0} scripts loaded."
 msgstr "{0} scripts loaded."
 
+#: src/renderer/pages/settings/settings-preferences-section.tsx:217
+msgid "{file}, {line} et {column} sont remplacés par le script, sa ligne et sa colonne. Sans {file}, le script est ajouté à la fin."
+msgstr "{file}, {line} and {column} are replaced with the script, its line and its column. Without {file}, the script is added at the end."
+
 #: src/renderer/pages/settings/settings-about-section.tsx:18
 msgid "À propos"
 msgstr "About"
@@ -56,7 +60,7 @@ msgstr "Do you agree to send anonymous usage data to help improve PCA?"
 msgid "Activer"
 msgstr "Enable"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:236
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:237
 #: src/renderer/components/dialog/dialog-group.tsx:252
 #: src/renderer/components/dialog/dialog-recent-files.tsx:290
 msgid "Annuler"
@@ -65,6 +69,10 @@ msgstr "Cancel"
 #: src/renderer/pages/settings/settings-compilation.tsx:71
 msgid "Anonymiser les scripts compilés"
 msgstr "Anonymize compiled scripts"
+
+#: src/renderer/pages/settings/settings-preferences-section.tsx:49
+msgid "Application par défaut"
+msgstr "Default application"
 
 #: src/renderer/components/ck-diagnostic.tsx:207
 msgid "Archives extraites"
@@ -82,7 +90,7 @@ msgstr "No recent files."
 msgid "Aucun identifiant, aucun contenu de script, aucun chemin de fichier ni nom d'utilisateur n'est envoyé."
 msgstr "No identifier, script content, file path or username is ever sent."
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:112
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:114
 msgid "Aucun logs"
 msgstr "No logs"
 
@@ -90,7 +98,7 @@ msgstr "No logs"
 msgid "Aucun scripts"
 msgstr "No scripts"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:121
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:123
 msgid "Aucune erreur !"
 msgstr "No errors!"
 
@@ -98,7 +106,7 @@ msgstr "No errors!"
 msgid "Avec Mod Organizer 2, installez plutôt l'archive comme un mod et lancez PCA depuis MO2 : les fichiers des mods, Root Builder compris, ne sont visibles que par les programmes lancés depuis MO2."
 msgstr "With Mod Organizer 2, install the archive as a mod instead and launch PCA from MO2: mod files, Root Builder ones included, are only visible to programs launched from MO2."
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:39
+#: src/renderer/pages/settings/settings-preferences-section.tsx:43
 msgid "Avertissement"
 msgstr "Warning"
 
@@ -122,7 +130,7 @@ msgstr "Loading"
 msgid "Charger"
 msgstr "Load"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:101
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:103
 msgid "Chemin complet"
 msgstr "Full path"
 
@@ -139,9 +147,17 @@ msgstr "Select PapyrusCompiler.exe"
 msgid "Choisissez le dossier qui contient {0}."
 msgstr "Choose the folder that contains {0}."
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:28
+#: src/renderer/pages/settings/settings-preferences-section.tsx:32
 msgid "Clair"
 msgstr "Light"
+
+#: src/renderer/pages/settings/settings-preferences-section.tsx:205
+msgid "Commande de l'éditeur"
+msgstr "Editor command"
+
+#: src/renderer/pages/settings/settings-preferences-section.tsx:51
+msgid "Commande personnalisée"
+msgstr "Custom command"
 
 #: src/renderer/pages/compilation/compilation-page.tsx:273
 msgid "Commencez par glisser-déposer des fichiers psc pour les charger"
@@ -177,7 +193,7 @@ msgstr "PCA setup"
 msgid "Configuration invalide"
 msgstr "Invalid configuration"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:130
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:132
 msgid "Copier avec succès"
 msgstr "Successfully copied"
 
@@ -189,7 +205,7 @@ msgstr "Creation Kit not installed"
 msgid "Créer"
 msgstr "Create"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:41
+#: src/renderer/pages/settings/settings-preferences-section.tsx:45
 msgid "Debug"
 msgstr "Debug"
 
@@ -215,11 +231,11 @@ msgstr "Source scripts are sitting in Scripts\\Source instead of Source\\Scripts
 
 #: src/renderer/components/app-sidebar.tsx:57
 #: src/renderer/components/dialog/dialog-documentation.tsx:30
-#: src/renderer/pages/settings/settings-page.tsx:361
+#: src/renderer/pages/settings/settings-page.tsx:389
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:146
+#: src/renderer/pages/settings/settings-preferences-section.tsx:233
 #: src/renderer/pages/settings/settings-telemetry-section.tsx:19
 msgid "Données d'utilisation"
 msgstr "Telemetry"
@@ -250,15 +266,19 @@ msgstr "Game folder"
 msgid "Dossier où se trouve {exe}"
 msgstr "Folder where {exe} is located"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:171
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:173
 msgid "Échec"
 msgstr "Failed"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:38
+#: src/renderer/pages/settings/settings-preferences-section.tsx:161
+msgid "Éditeur de scripts"
+msgstr "Script editor"
+
+#: src/renderer/pages/settings/settings-preferences-section.tsx:42
 msgid "Erreur"
 msgstr "Error"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:91
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:93
 msgid "Erreurs uniquement"
 msgstr "Errors only"
 
@@ -306,7 +326,11 @@ msgstr "Something still has to be done before you can compile:"
 msgid "Impossible d'ouvrir le dossier"
 msgstr "Cannot open the folder"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:40
+#: src/renderer/hooks/use-open-in-editor.ts:35
+msgid "Impossible d'ouvrir le script dans l'éditeur"
+msgstr "Cannot open the script in the editor"
+
+#: src/renderer/pages/settings/settings-preferences-section.tsx:44
 msgid "Info"
 msgstr "Info"
 
@@ -352,7 +376,7 @@ msgstr "Leave empty to use the default game folder (Data/Scripts)."
 msgid "Lancer"
 msgstr "Start"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:86
+#: src/renderer/pages/settings/settings-preferences-section.tsx:101
 msgid "Langue"
 msgstr "Language"
 
@@ -406,7 +430,7 @@ msgstr "The script extender source scripts cannot be found."
 msgid "Logs"
 msgstr "Logs"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:87
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:89
 msgid "Logs de compilation"
 msgstr "Compilation logs"
 
@@ -419,7 +443,7 @@ msgstr "Watch mode"
 msgid "Modifier"
 msgstr "Edit"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:115
+#: src/renderer/pages/settings/settings-preferences-section.tsx:130
 msgid "Niveau de log"
 msgstr "Log level"
 
@@ -448,6 +472,12 @@ msgstr "New version available: {latestVersion}"
 msgid "Où est installé {0} ?"
 msgstr "Where is {0} installed?"
 
+#. placeholder {0}: source.line
+#. placeholder {1}: source.column
+#: src/renderer/components/compiler-output-line.tsx:40
+msgid "Ouvrir dans l'éditeur, ligne {0}, colonne {1}"
+msgstr "Open in the editor, line {0}, column {1}"
+
 #: src/renderer/components/dialog/dialog-documentation.tsx:51
 msgid "Ouvrir la documentation"
 msgstr "Open the documentation"
@@ -457,15 +487,15 @@ msgstr "Open the documentation"
 msgid "Ouvrir le dossier"
 msgstr "Open the folder"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:184
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:191
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:186
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:193
 #: src/renderer/pages/compilation/script-line.tsx:96
 #: src/renderer/pages/compilation/script-line.tsx:104
 msgid "Ouvrir le dossier du script compilé"
 msgstr "Open the compiled script folder"
 
 #: src/renderer/components/app-sidebar.tsx:44
-#: src/renderer/pages/settings/settings-page.tsx:344
+#: src/renderer/pages/settings/settings-page.tsx:372
 msgid "Paramètres"
 msgstr "Settings"
 
@@ -525,7 +555,7 @@ msgstr "PCA does import it, and before Data\\Source\\Scripts: an old copy of the
 msgid "Plus de détails"
 msgstr "More details"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:48
+#: src/renderer/pages/settings/settings-preferences-section.tsx:63
 msgid "Préférences"
 msgstr "Preferences"
 
@@ -533,7 +563,7 @@ msgstr "Preferences"
 msgid "Quel jeu voulez-vous modder ?"
 msgstr "Which game do you want to mod?"
 
-#: src/renderer/pages/settings/settings-page.tsx:371
+#: src/renderer/pages/settings/settings-page.tsx:399
 msgid "Rafraîchir"
 msgstr "Refresh"
 
@@ -605,11 +635,11 @@ msgstr "If you already have a PapyrusCompiler.exe elsewhere, you can point at it
 #~ msgid "Skyrim Special Edition range ses scripts sources dans Data\\Source\\Scripts, et le Creation Kit ne lit que ce dossier. Data\\Scripts\\Source est celui de Skyrim LE : tout ce qui y reste lui est invisible."
 #~ msgstr "Skyrim Special Edition keeps its source scripts in Data\\Source\\Scripts, and the Creation Kit reads that folder only. Data\\Scripts\\Source is the Skyrim LE one: whatever stays in there is invisible to it."
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:29
+#: src/renderer/pages/settings/settings-preferences-section.tsx:33
 msgid "Sombre"
 msgstr "Dark"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:166
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:168
 msgid "Succès"
 msgstr "Success"
 
@@ -621,7 +651,7 @@ msgstr "Next"
 msgid "Supprimer"
 msgstr "Remove"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:27
+#: src/renderer/pages/settings/settings-preferences-section.tsx:31
 msgid "Système"
 msgstr "System"
 
@@ -638,7 +668,7 @@ msgstr "Download {0}"
 msgid "Terminer"
 msgstr "Finish"
 
-#: src/renderer/pages/settings/settings-preferences-section.tsx:57
+#: src/renderer/pages/settings/settings-preferences-section.tsx:72
 msgid "Thème"
 msgstr "Theme"
 
@@ -654,6 +684,14 @@ msgstr "Everything is ready. Drop your .psc files onto the Compilation page, or 
 msgid "Tout extraire"
 msgstr "Extract all"
 
+#: src/renderer/pages/settings/settings-preferences-section.tsx:193
+msgid "Un clic sur une erreur des logs de compilation ouvre le script à sa ligne et sa colonne."
+msgstr "Clicking an error in the compilation logs opens the script at its line and column."
+
+#: src/renderer/pages/settings/settings-preferences-section.tsx:187
+msgid "Un clic sur une erreur des logs de compilation ouvre le script avec l'application associée aux fichiers .psc, sans aller à la ligne."
+msgstr "Clicking an error in the compilation logs opens the script with the application associated with .psc files, without going to the line."
+
 #: src/renderer/pages/groups/groups-page.tsx:146
 msgid "Un groupe est un ensemble de scripts qui peut être ajoutés rapidement à la compilation."
 msgstr "A group is a set of scripts that can be easily loaded on the compilation view."
@@ -666,6 +704,10 @@ msgstr "Use the {0} one"
 #: src/renderer/components/dialog/dialog-setup.tsx:239
 msgid "Vérifier à nouveau"
 msgstr "Check again"
+
+#: src/renderer/hooks/use-open-in-editor.ts:36
+msgid "Vérifiez l'éditeur choisi dans les paramètres."
+msgstr "Check the editor chosen in the settings."
 
 #: src/renderer/pages/compilation/compilation-page.tsx:202
 msgid "Vérifiez l'installation de Creation Kit."
@@ -702,7 +744,7 @@ msgstr "Check that \"{0}\" really is in the game folder."
 msgid "Version"
 msgstr "Version"
 
-#: src/renderer/components/dialog/dialog-compilation-logs.tsx:231
+#: src/renderer/components/dialog/dialog-compilation-logs.tsx:232
 msgid "Vider"
 msgstr "Clear"
 

@@ -11,6 +11,7 @@ import type {
 import type { CompilationResult, CompileOptions } from './compilation-result'
 import type { Diagnostic, ExtractResult } from './diagnostic'
 import type { Config } from './config'
+import type { SourceLocation } from '../editor'
 import type { DialogType } from './dialog'
 import type { Platform } from './platform'
 import type { Script } from './script'
@@ -74,6 +75,11 @@ export interface MainAPI {
     openExternal(href: string): Promise<void>
     /** opens the folder of `target`, `target` highlighted when it still exists */
     showInFolder(target: string): Promise<boolean>
+    /**
+     * opens a script at a position of the compiler output, in the editor of
+     * the settings. `base` resolves a relative path: the folder of the script
+     */
+    openInEditor(location: SourceLocation, base?: string): Promise<boolean>
   }
   titlebar: {
     openMenu(args: { x: number; y: number }): Promise<void>

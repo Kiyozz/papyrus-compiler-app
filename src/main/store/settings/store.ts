@@ -16,6 +16,7 @@ import {
 } from '#common/game.ts'
 import { LogLevel } from '#common/log-level.ts'
 import { Theme } from '#common/theme.ts'
+import { EditorType, isEditorType } from '#common/editor.ts'
 import { type CliArgs, cliArgs } from '../../cli-args'
 import { EnvO } from '../../env'
 import { dirname, join } from '../../path/path'
@@ -66,6 +67,10 @@ const defaultSettingsStoreConfig: Config = {
   },
   setup: {
     done: false,
+  },
+  editor: {
+    type: EditorType.system,
+    command: '',
   },
   theme: Theme.system,
   locale: osLocale(),
@@ -272,6 +277,19 @@ class SettingsStore extends Store<Config> {
     }
   }
 
+  #checkEditor() {
+    const editor = this.get('editor')
+
+    if (
+      is.nullOrUndefined(editor) ||
+      !is.object(editor) ||
+      !isEditorType(editor.type) ||
+      !is.string(editor.command)
+    ) {
+      this.reset('editor')
+    }
+  }
+
   #checkTheme() {
     const theme = this.get('theme')
 
@@ -309,6 +327,7 @@ class SettingsStore extends Store<Config> {
     this.#checkConcurrentScripts()
     this.#checkNotSupportedKeys()
     this.#checkTelemetry()
+    this.#checkEditor()
     this.#checkTheme()
     this.#checkLocale()
     this.#checkLogLevel()

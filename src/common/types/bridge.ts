@@ -10,6 +10,7 @@ import type {
 import type { CompilationResult, CompileOptions } from './compilation-result'
 import type { Diagnostic, ExtractResult } from './diagnostic'
 import type { Config } from './config'
+import type { SourceLocation } from '../editor'
 import type { DialogType } from './dialog'
 import type { LogLevel } from '../log-level'
 import type { Disposable } from './disposable'
@@ -83,6 +84,7 @@ export interface Bridge {
   shell: {
     openExternal: (href: string) => Promise<void>
     showInFolder: (target: string) => Promise<boolean>
+    openInEditor: (location: SourceLocation, base?: string) => Promise<boolean>
   }
 
   recentFiles: {
