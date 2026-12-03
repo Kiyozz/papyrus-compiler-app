@@ -1,3 +1,15 @@
+## 5.10.0
+
+### Minor Changes
+
+- a91231c: Make the compiler errors of the compilation logs clickable: a message like `MyQuest.psc(42,8): ...` opens the script in your editor at that line and column. Pick the editor in the settings: the default application of .psc files, Visual Studio Code, or a command of your own with `{file}`, `{line}` and `{column}` (Notepad++, Sublime Text...).
+- 6647665: Each group can now have its own output folder. Scripts loaded from a group are compiled into that folder, so the scripts of each mod land in the mod's own folder. Leave it empty to keep the output folder of the settings.
+- 542f42a: Add a watch mode to the compilation page: when it is on, a script of the list is compiled again each time it is saved, and its result shows up in the compilation logs.
+
+### Patch Changes
+
+- 202ec0e: When the telemetry server is busy and asks the app to slow down, events now wait the requested time and are sent again, instead of being lost.
+
 ## 5.9.3
 
 ### Patch Changes
