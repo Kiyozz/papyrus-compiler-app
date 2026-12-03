@@ -29,7 +29,9 @@
     "lingui:extract:main": "lingui extract --config ./lingui.main.config.ts",
     "lingui:compile:main": "lingui compile --config ./lingui.main.config.ts",
     "changeset:version": "changeset version && node scripts/public-version.mjs",
-    "changeset:tag": "changeset git-tag"
+    "changeset:tag": "changeset git-tag",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@adonisjs/fold": "^11.1.0",
@@ -104,6 +106,7 @@
     "unplugin-fonts": "^2.0.0",
     "uuid": "^14.0.2",
     "vite": "^8.2.2",
+    "vitest": "^5.1.2",
     "yauzl": "^3.4.0",
     "zod": "^4.5.2"
   },
