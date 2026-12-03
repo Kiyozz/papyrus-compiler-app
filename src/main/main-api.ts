@@ -29,6 +29,8 @@ import { Telemetry } from '#main/telemetry/telemetry.ts'
 import { MainMenu } from '#main/main-menu.ts'
 import { ContextMenu } from '#main/context-menu.ts'
 import { SettingsStore } from '#main/store/settings/store.ts'
+import { RpcChannel } from '#main/rpc-channel.ts'
+import { ScriptWatcher } from '#main/compilation/watcher.ts'
 
 @inject()
 export class MainApi {
@@ -59,10 +61,19 @@ export class MainApi {
     recentFilesSetHandler: RecentFilesSetHandler,
     recentFilesClearHandler: RecentFilesClearHandler,
     recentFilesRemoveHandler: RecentFilesRemoveHandler,
+    rpc: RpcChannel,
   ) {
     this.#win = win
     this.#mainMenu = mainMenu
     this.#contextMenu = contextMenu
+
+    const rendererApi = rpc.getAPI()
+    const scriptWatcher = new ScriptWatcher(
+      (script) => void rendererApi.compilation.onScriptSaved(script),
+    )
+
+    win.on('closed', () => scriptWatcher.close())
+
     this.mainApi = {
       telemetry: {
         send: (event, args) =>
@@ -115,6 +126,7 @@ export class MainApi {
           const result = await scriptCompileEvent.run(script)
           onFinish(result)
         },
+        watch: (scripts) => scriptWatcher.set(scripts),
       },
       dialog: {
         select: (type, defaultPath) =>

@@ -6,6 +6,7 @@ import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from 'react'
@@ -32,6 +33,9 @@ interface CompilationContext {
   logs: CompilationLog[]
   setScripts: (fn: (scripts: ScriptRenderer[]) => ScriptRenderer[]) => void
   clearCompilationLogs: (script?: ScriptRenderer) => void
+  /** watch mode: a script of the list is compiled again each time it is saved */
+  isWatching: boolean
+  setWatching: (watching: boolean) => void
 }
 
 const Context = createContext({} as CompilationContext)
@@ -49,6 +53,10 @@ function CompilationProvider({ children }: React.PropsWithChildren) {
         : config.compilation.concurrentScripts,
     [config],
   )
+
+  const [isWatching, setWatching] = useState(false)
+  /** watched scripts saved and not compiled yet, held while a compilation runs */
+  const [savedPaths, setSavedPaths] = useState<string[]>([])
 
   const isRunning = useMemo(
     () => compilationScripts.some(isRunningScript),
@@ -124,6 +132,52 @@ function CompilationProvider({ children }: React.PropsWithChildren) {
     [concurrentScripts],
   )
 
+  // a key that only changes with the list, not with the status of a script
+  const watchedPaths = isWatching
+    ? compilationScripts.map((s) => s.path).join('\n')
+    : ''
+
+  useEffect(() => {
+    // also sent when off: a reloaded window must not inherit the old watch
+    void bridge.compilation.watch(
+      watchedPaths === '' ? [] : watchedPaths.split('\n'),
+    )
+  }, [watchedPaths])
+
+  useEffect(() => {
+    if (!isWatching) {
+      return
+    }
+
+    const disposable = bridge.compilation.onScriptSaved((path) => {
+      logger.debug('script saved', path)
+      setSavedPaths((paths) =>
+        paths.includes(path) ? paths : [...paths, path],
+      )
+    })
+
+    return () => {
+      disposable.dispose()
+      setSavedPaths([])
+    }
+  }, [isWatching])
+
+  useEffect(() => {
+    // a save during a compilation waits for it, the chunks of `start` would
+    // otherwise run beside it and exceed the concurrent scripts setting
+    if (isRunning || savedPaths.length === 0) {
+      return
+    }
+
+    const saved = compilationScripts.filter((s) => savedPaths.includes(s.path))
+
+    setSavedPaths([])
+
+    if (saved.length > 0) {
+      void start({ scripts: saved })
+    }
+  }, [compilationScripts, isRunning, savedPaths, start])
+
   return (
     <Context.Provider
       value={{
@@ -134,6 +188,8 @@ function CompilationProvider({ children }: React.PropsWithChildren) {
         setScripts: setCompilationScripts,
         concurrentScripts,
         clearCompilationLogs,
+        isWatching,
+        setWatching,
       }}
     >
       {children}

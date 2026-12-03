@@ -53,6 +53,8 @@ export interface MainAPI {
       script: string,
       onFinish: (result: CompilationResult) => void,
     ): Promise<void>
+    /** watch mode: reports each save of `scripts`, an empty list stops it */
+    watch(scripts: string[]): Promise<void>
   }
   dialog: {
     select(type: DialogType, defaultPath?: string): Promise<string | null>
@@ -92,6 +94,10 @@ export interface RendererAPI {
   }
   config: {
     onReset(): Promise<void>
+  }
+  compilation: {
+    /** a watched script was saved */
+    onScriptSaved(script: string): Promise<void>
   }
   recentFiles: {
     selectAll(): Promise<void>
