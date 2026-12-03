@@ -2,6 +2,8 @@
  * 2026 Kiyozz.
  */
 
+import type { CompileOptions } from '#common/types/compilation-result.ts'
+
 export interface CompileResult {
   /** raw compiler output */
   output: string
@@ -12,5 +14,8 @@ export interface CompileResult {
 }
 
 export abstract class Compiler {
-  abstract compile(scriptPath: string): Promise<CompileResult>
+  abstract compile(
+    scriptPath: string,
+    options?: CompileOptions,
+  ): Promise<CompileResult>
 }

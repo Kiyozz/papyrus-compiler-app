@@ -37,13 +37,7 @@ export const useGroups = (): UseGroupsReturns => {
 
     send(TelemetryEvent.groupCreated, { scripts: group.scripts.length })
     setConfig({
-      groups: [
-        ...groups,
-        {
-          name: group.name,
-          scripts: group.scripts.map((s) => ({ name: s.name, path: s.path })),
-        },
-      ],
+      groups: [...groups.map((g) => g.toConfig()), group.toConfig()],
     })
   }
 
@@ -62,19 +56,9 @@ export const useGroups = (): UseGroupsReturns => {
 
     send(TelemetryEvent.groupEdited, { scripts: group.scripts.length })
     setConfig({
-      groups: groups.map((g) => {
-        if (g.name === lastGroupName) {
-          return {
-            scripts: group.scripts.map((s) => ({ name: s.name, path: s.path })),
-            name: group.name,
-          }
-        }
-
-        return {
-          ...g,
-          scripts: g.scripts.map((s) => ({ name: s.name, path: s.path })),
-        }
-      }),
+      groups: groups.map((g) =>
+        g.name === lastGroupName ? group.toConfig() : g.toConfig(),
+      ),
     })
   }
 
@@ -93,8 +77,8 @@ export const useGroups = (): UseGroupsReturns => {
     setConfig(
       {
         groups: groups
-          .map((g) => ({ name: g.name, scripts: g.scripts }))
-          .filter((g) => g.name !== group.name),
+          .filter((g) => g.name !== group.name)
+          .map((g) => g.toConfig()),
       },
       true,
     )

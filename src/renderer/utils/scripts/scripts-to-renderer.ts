@@ -10,6 +10,8 @@ import type { ScriptRenderer } from '../../types'
 export const scriptsToRenderer = (
   scriptsRenderer: ScriptRenderer[],
   scripts: Script[],
+  /** output folder of the group the scripts come from */
+  output?: string,
 ): ScriptRenderer[] => {
   return [
     ...scriptsRenderer,
@@ -18,6 +20,7 @@ export const scriptsToRenderer = (
         ...s,
         id: uuid(),
         status: ScriptStatus.idle,
+        ...(output?.trim() ? { output: output.trim() } : {}),
       }
 
       return script

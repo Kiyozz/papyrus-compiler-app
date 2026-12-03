@@ -112,8 +112,8 @@ export const bridge: Bridge = {
   },
   isProduction: () => mainApi.isProduction(),
   compilation: {
-    start: (script, onFinish) =>
-      untimedMainApi.compilation.start(script, onFinish),
+    start: (script, onFinish, options) =>
+      untimedMainApi.compilation.start(script, onFinish, options),
   },
   dialog: {
     select: (type, defaultPath) =>

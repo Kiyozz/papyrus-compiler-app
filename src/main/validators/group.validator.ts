@@ -8,7 +8,9 @@ import type { Group } from '../../common/types/group'
 
 function hasValidValues(group: Group): boolean {
   return (
-    is.nonEmptyString(group.name.trim()) && group.scripts.every(validateScript)
+    is.nonEmptyString(group.name.trim()) &&
+    group.scripts.every(validateScript) &&
+    (is.undefined(group.output) || is.string(group.output))
   )
 }
 

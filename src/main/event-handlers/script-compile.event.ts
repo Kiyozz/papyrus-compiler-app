@@ -8,7 +8,10 @@ import { SettingsStore } from '../store/settings/store'
 import { ApplicationException } from '../exceptions/application.exception'
 import { CompilationException } from '../exceptions/compilation.exception'
 import { fromError } from '#common/from-error.ts'
-import type { CompilationResult } from '#common/types/compilation-result.ts'
+import type {
+  CompilationResult,
+  CompileOptions,
+} from '#common/types/compilation-result.ts'
 import { inject } from '#main/inject.ts'
 import { Compiler } from '#main/compilation/compiler.ts'
 import { basename } from '../path/path'
@@ -76,7 +79,10 @@ export class ScriptCompileEvent {
     }
   }
 
-  async run(scriptPath: string): Promise<CompilationResult> {
+  async run(
+    scriptPath: string,
+    options?: CompileOptions,
+  ): Promise<CompilationResult> {
     if (is.undefined(scriptPath)) {
       throw new ApplicationException('script-compile: script is undefined')
     }
@@ -91,7 +97,10 @@ export class ScriptCompileEvent {
     const scriptName = basename(scriptPath)
 
     try {
-      const { output, name, pexPath } = await this.#compiler.compile(scriptPath)
+      const { output, name, pexPath } = await this.#compiler.compile(
+        scriptPath,
+        options,
+      )
 
       return {
         success: true,
